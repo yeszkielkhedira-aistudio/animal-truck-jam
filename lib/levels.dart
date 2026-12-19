@@ -1,10 +1,7 @@
 import 'models.dart';
 
-// Truk memiliki kapasitas 3 sampai 7 hewan.
-// Semakin besar kapasitas, semakin panjang truk di antrian.
-
 const List<LevelDef> levels = [
-  // LEVEL 1 - Truk Mini 3 & 3
+  // LEVEL 1
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -17,7 +14,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 2 - Truk 4 & 3
+  // LEVEL 2
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -31,7 +28,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 3 - Truk 5 & 3
+  // LEVEL 3
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -45,7 +42,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 4 - Truk Jumbo 6 & Mini 3
+  // LEVEL 4
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -59,7 +56,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 5 - Truk Trailer 7 & Mini 3
+  // LEVEL 5
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -73,7 +70,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 6 - 3 Truk 3,3,3
+  // LEVEL 6
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -88,7 +85,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 7 - 3 Truk 4,4,4
+  // LEVEL 7
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -103,7 +100,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 8 - Truk 5,4,3
+  // LEVEL 8
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -118,7 +115,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 9 - Truk 6,5,3
+  // LEVEL 9
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -133,7 +130,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 10 - Truk Trailer 7, 4, 3
+  // LEVEL 10
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -149,7 +146,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 11 - 4 Truk 3,4,5,6
+  // LEVEL 11
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -166,7 +163,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 12 - 4 Truk 3,4,5,6
+  // LEVEL 12
   LevelDef(
     waitingSlots: 5,
     trucks: [
@@ -183,7 +180,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 13 - Truk 3,4,5,6,7 (Total 25 hewan)
+  // LEVEL 13
   LevelDef(
     waitingSlots: 6,
     trucks: [
@@ -202,7 +199,7 @@ const List<LevelDef> levels = [
     ],
   ),
 
-  // LEVEL 14 - 5 Truk 4,5,6,7,3
+  // LEVEL 14
   LevelDef(
     waitingSlots: 6,
     trucks: [
@@ -217,11 +214,11 @@ const List<LevelDef> levels = [
       [Animal.sheep, Animal.horse, Animal.pig, Animal.chicken, Animal.chicken],
       [Animal.chicken, Animal.horse, Animal.sheep, Animal.pig, Animal.dog],
       [Animal.pig, Animal.horse, Animal.chicken, Animal.pig, Animal.sheep],
-      [Animal.sheep, Animal.dog, Animal.chicken, Animal.pig, Animal.chicken],
+      [Animal.sheep, Animal.dog, Animal.pig, Animal.pig, Animal.chicken],
     ],
   ),
 
-  // LEVEL 15 - GRAND FINALE: 6 Truk (3,4,5,6,7,5 = 30 hewan)
+  // LEVEL 15
   LevelDef(
     waitingSlots: 6,
     trucks: [
@@ -237,4 +234,7 @@ const List<LevelDef> levels = [
       [Animal.dog, Animal.duck, Animal.cat, Animal.cow, Animal.pig, Animal.horse],
       [Animal.pig, Animal.duck, Animal.dog, Animal.cow, Animal.horse, Animal.cat],
       [Animal.cow, Animal.cat, Animal.pig, Animal.horse, Animal.dog, Animal.cow],
-      [Animal.dog, Animal.horse, Animal.chicken_fal
+      [Animal.dog, Animal.horse, Animal.pig, Animal.pig, Animal.pig, Animal.cow],
+    ],
+  ),
+];
