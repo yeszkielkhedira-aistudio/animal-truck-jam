@@ -1,63 +1,45 @@
 import 'package:flutter/material.dart';
 
-enum Direction { up, down, left, right }
-
 enum Animal {
-  cow('🐄', Color(0xFF66BB6A)),
-  pig('🐷', Color(0xFFF48FB1)),
-  sheep('🐑', Color(0xFF90A4AE)),
-  chicken('🐔', Color(0xFFFFCA28)),
-  horse('🐴', Color(0xFFA1887F)),
-  duck('🦆', Color(0xFFFFB74D)),
-  cat('🐱', Color(0xFFBA68C8)),
-  dog('🐶', Color(0xFF64B5F6));
+  cow('🐄', 'Sapi', Color(0xFF43A047), Color(0xFF1B5E20)),
+  pig('🐷', 'Babi', Color(0xFFEC407A), Color(0xFF880E4F)),
+  sheep('🐑', 'Domba', Color(0xFF78909C), Color(0xFF37474F)),
+  chicken('🐔', 'Ayam', Color(0xFFFFB300), Color(0xFFE65100)),
+  horse('🐴', 'Kuda', Color(0xFF8D6E63), Color(0xFF3E2723)),
+  duck('🦆', 'Bebek', Color(0xFFFF7043), Color(0xFFBF360C)),
+  cat('🐱', 'Kucing', Color(0xFFAB47BC), Color(0xFF4A148C)),
+  dog('🐶', 'Anjing', Color(0xFF29B6F6), Color(0xFF01579B));
 
-  const Animal(this.emoji, this.color);
+  const Animal(this.emoji, this.label, this.primary, this.dark);
   final String emoji;
-  final Color color;
+  final String label;
+  final Color primary;
+  final Color dark;
 }
 
-class GridPoint {
-  final int r, c;
-  const GridPoint(this.r, this.c);
-}
-
-class Truck {
-  final int id;
-  int row;
-  int col;
-  final int length;
-  final Direction dir;
+class TruckSpec {
   final Animal animal;
-  bool exited = false;
+  final int capacity; // 3 sampai 7 hewan
 
-  Truck({
-    required this.id,
-    required this.row,
-    required this.col,
-    required this.length,
-    required this.dir,
-    required this.animal,
-  });
+  const TruckSpec(this.animal, this.capacity);
 
-  bool get isHorizontal => dir == Direction.left || dir == Direction.right;
-
-  List<GridPoint> get cells => List.generate(length, (i) {
-        return isHorizontal
-            ? GridPoint(row, col + i)
-            : GridPoint(row + i, col);
-      });
-}
-
-class TruckDef {
-  final int row, col, length;
-  final Direction dir;
-  final Animal animal;
-  const TruckDef(this.row, this.col, this.length, this.dir, this.animal);
+  String get sizeLabel {
+    if (capacity <= 3) return 'Truk Mini';
+    if (capacity == 4) return 'Truk Sedang';
+    if (capacity == 5) return 'Truk Besar';
+    if (capacity == 6) return 'Truk Jumbo';
+    return 'Truk Trailer';
+  }
 }
 
 class LevelDef {
-  final int rows, cols;
-  final List<TruckDef> trucks;
-  const LevelDef({required this.rows, required this.cols, required this.trucks});
+  final List<TruckSpec> trucks;
+  final List<List<Animal>> pens;
+  final int waitingSlots;
+
+  const LevelDef({
+    required this.trucks,
+    required this.pens,
+    this.waitingSlots = 5,
+  });
 }
