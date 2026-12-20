@@ -3,18 +3,26 @@ import 'models.dart';
 GridVehicleDef _car(int r, int c, int len, Direction d, Animal a) =>
     GridVehicleDef(row: r, col: c, length: len, dir: d, animal: a);
 
-GridVehicleDef _truck(int r, int c, int len, Direction d, Animal a, int cap) =>
+GridVehicleDef _truck(
+        int r, int c, int len, Direction d, Animal a, int cap) =>
     GridVehicleDef(
-        row: r, col: c, length: len, dir: d, animal: a, isTruck: true, capacity: cap);
+      row: r,
+      col: c,
+      length: len,
+      dir: d,
+      animal: a,
+      isTruck: true,
+      capacity: cap,
+    );
 
-const _U = Direction.up;
 const _D = Direction.down;
-const _L = Direction.left;
 const _R = Direction.right;
 
 final List<LevelDef> levels = [
   LevelDef(
-    rows: 7, cols: 7, waitingSlots: 5,
+    rows: 7,
+    cols: 7,
+    waitingSlots: 5,
     initialBays: [
       TruckSpec(Animal.cow, 3),
       TruckSpec(Animal.pig, 3),
@@ -33,9 +41,10 @@ final List<LevelDef> levels = [
       Animal.duck, Animal.cow, Animal.sheep, Animal.pig,
     ],
   ),
-
   LevelDef(
-    rows: 7, cols: 7, waitingSlots: 5,
+    rows: 7,
+    cols: 7,
+    waitingSlots: 5,
     initialBays: [
       TruckSpec(Animal.horse, 4),
       TruckSpec(Animal.chicken, 3),
@@ -55,9 +64,10 @@ final List<LevelDef> levels = [
       Animal.horse, Animal.duck,
     ],
   ),
-
   LevelDef(
-    rows: 7, cols: 7, waitingSlots: 5,
+    rows: 7,
+    cols: 7,
+    waitingSlots: 5,
     initialBays: [
       TruckSpec(Animal.sheep, 3),
       TruckSpec(Animal.pig, 4),
@@ -69,7 +79,7 @@ final List<LevelDef> levels = [
       _car(2, 3, 2, _D, Animal.pig),
       _car(4, 0, 2, _R, Animal.sheep),
       _car(4, 3, 2, _D, Animal.cow),
-      _car(5, 5, 2, _U, Animal.pig),
+      _car(5, 5, 2, _D, Animal.pig),
     ],
     queue: [
       Animal.sheep, Animal.cow, Animal.pig, Animal.dog,
@@ -78,9 +88,10 @@ final List<LevelDef> levels = [
       Animal.pig, Animal.cow, Animal.cow,
     ],
   ),
-
   LevelDef(
-    rows: 7, cols: 7, waitingSlots: 5,
+    rows: 7,
+    cols: 7,
+    waitingSlots: 5,
     initialBays: [
       TruckSpec(Animal.chicken, 5),
       TruckSpec(Animal.duck, 3),
@@ -104,9 +115,10 @@ final List<LevelDef> levels = [
       Animal.chicken, Animal.cow,
     ],
   ),
-
   LevelDef(
-    rows: 7, cols: 7, waitingSlots: 5,
+    rows: 7,
+    cols: 7,
+    waitingSlots: 5,
     initialBays: [
       TruckSpec(Animal.cat, 5),
       TruckSpec(Animal.dog, 4),
@@ -118,7 +130,7 @@ final List<LevelDef> levels = [
       _car(2, 3, 2, _D, Animal.dog),
       _car(4, 0, 2, _R, Animal.cat),
       _car(4, 3, 2, _D, Animal.pig),
-      _car(5, 5, 2, _U, Animal.sheep),
+      _car(5, 5, 2, _D, Animal.sheep),
     ],
     queue: [
       Animal.cat, Animal.pig, Animal.dog, Animal.sheep,
@@ -128,9 +140,10 @@ final List<LevelDef> levels = [
       Animal.cat, Animal.pig,
     ],
   ),
-
   LevelDef(
-    rows: 7, cols: 7, waitingSlots: 5,
+    rows: 7,
+    cols: 7,
+    waitingSlots: 5,
     initialBays: [
       TruckSpec(Animal.cow, 4),
       TruckSpec(Animal.horse, 3),
@@ -150,9 +163,10 @@ final List<LevelDef> levels = [
       Animal.cow, Animal.chicken, Animal.chicken,
     ],
   ),
-
   LevelDef(
-    rows: 7, cols: 7, waitingSlots: 5,
+    rows: 7,
+    cols: 7,
+    waitingSlots: 5,
     initialBays: [
       TruckSpec(Animal.pig, 5),
       TruckSpec(Animal.sheep, 4),
@@ -164,7 +178,7 @@ final List<LevelDef> levels = [
       _car(2, 3, 2, _D, Animal.sheep),
       _car(4, 0, 2, _R, Animal.pig),
       _car(4, 3, 2, _D, Animal.dog),
-      _car(5, 5, 2, _U, Animal.cat),
+      _car(5, 5, 2, _D, Animal.cat),
     ],
     queue: [
       Animal.pig, Animal.dog, Animal.sheep, Animal.cat,
@@ -174,9 +188,10 @@ final List<LevelDef> levels = [
       Animal.pig, Animal.dog,
     ],
   ),
-
   LevelDef(
-    rows: 7, cols: 7, waitingSlots: 5,
+    rows: 7,
+    cols: 7,
+    waitingSlots: 5,
     initialBays: [
       TruckSpec(Animal.duck, 4),
       TruckSpec(Animal.chicken, 4),
@@ -188,7 +203,7 @@ final List<LevelDef> levels = [
       _car(2, 3, 2, _D, Animal.chicken),
       _car(4, 0, 2, _R, Animal.duck),
       _car(4, 3, 2, _D, Animal.cow),
-      _car(5, 5, 2, _U, Animal.horse),
+      _car(5, 5, 2, _D, Animal.horse),
     ],
     queue: [
       Animal.duck, Animal.cow, Animal.chicken, Animal.horse,
