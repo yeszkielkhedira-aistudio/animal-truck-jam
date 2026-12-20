@@ -1,240 +1,201 @@
 import 'models.dart';
 
-const List<LevelDef> levels = [
-  // LEVEL 1
+GridVehicleDef _car(int r, int c, int len, Direction d, Animal a) =>
+    GridVehicleDef(row: r, col: c, length: len, dir: d, animal: a);
+
+GridVehicleDef _truck(int r, int c, int len, Direction d, Animal a, int cap) =>
+    GridVehicleDef(
+        row: r, col: c, length: len, dir: d, animal: a, isTruck: true, capacity: cap);
+
+const _U = Direction.up;
+const _D = Direction.down;
+const _L = Direction.left;
+const _R = Direction.right;
+
+final List<LevelDef> levels = [
   LevelDef(
-    waitingSlots: 5,
-    trucks: [
+    rows: 7, cols: 7, waitingSlots: 5,
+    initialBays: [
       TruckSpec(Animal.cow, 3),
       TruckSpec(Animal.pig, 3),
     ],
-    pens: [
-      [Animal.cow, Animal.pig, Animal.cow],
-      [Animal.pig, Animal.cow, Animal.pig],
+    vehicles: [
+      _car(0, 0, 2, _R, Animal.cow),
+      _truck(0, 4, 2, _D, Animal.sheep, 3),
+      _truck(2, 0, 2, _R, Animal.duck, 3),
+      _truck(2, 4, 2, _D, Animal.pig, 3),
+      _car(4, 0, 2, _R, Animal.sheep),
+      _car(4, 4, 2, _D, Animal.duck),
+    ],
+    queue: [
+      Animal.duck, Animal.cow, Animal.sheep, Animal.pig,
+      Animal.duck, Animal.cow, Animal.sheep, Animal.pig,
+      Animal.duck, Animal.cow, Animal.sheep, Animal.pig,
     ],
   ),
 
-  // LEVEL 2
   LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.sheep, 4),
-      TruckSpec(Animal.horse, 3),
+    rows: 7, cols: 7, waitingSlots: 5,
+    initialBays: [
+      TruckSpec(Animal.horse, 4),
+      TruckSpec(Animal.chicken, 3),
     ],
-    pens: [
-      [Animal.horse, Animal.sheep, Animal.horse],
-      [Animal.sheep, Animal.sheep, Animal.horse],
-      [Animal.sheep],
+    vehicles: [
+      _car(0, 0, 2, _R, Animal.horse),
+      _truck(0, 3, 2, _D, Animal.duck, 4),
+      _truck(2, 0, 2, _R, Animal.cat, 3),
+      _car(2, 3, 2, _D, Animal.chicken),
+      _car(4, 0, 2, _R, Animal.horse),
+      _car(4, 3, 2, _D, Animal.duck),
+    ],
+    queue: [
+      Animal.horse, Animal.duck, Animal.chicken, Animal.cat,
+      Animal.horse, Animal.duck, Animal.chicken, Animal.cat,
+      Animal.horse, Animal.duck, Animal.chicken, Animal.cat,
+      Animal.horse, Animal.duck,
     ],
   ),
 
-  // LEVEL 3
   LevelDef(
-    waitingSlots: 5,
-    trucks: [
+    rows: 7, cols: 7, waitingSlots: 5,
+    initialBays: [
+      TruckSpec(Animal.sheep, 3),
+      TruckSpec(Animal.pig, 4),
+    ],
+    vehicles: [
+      _car(0, 0, 3, _R, Animal.sheep),
+      _truck(0, 4, 2, _D, Animal.cow, 5),
+      _truck(2, 0, 2, _R, Animal.dog, 3),
+      _car(2, 3, 2, _D, Animal.pig),
+      _car(4, 0, 2, _R, Animal.sheep),
+      _car(4, 3, 2, _D, Animal.cow),
+      _car(5, 5, 2, _U, Animal.pig),
+    ],
+    queue: [
+      Animal.sheep, Animal.cow, Animal.pig, Animal.dog,
+      Animal.sheep, Animal.cow, Animal.pig, Animal.cow,
+      Animal.sheep, Animal.cow, Animal.pig, Animal.cow,
+      Animal.pig, Animal.cow, Animal.cow,
+    ],
+  ),
+
+  LevelDef(
+    rows: 7, cols: 7, waitingSlots: 5,
+    initialBays: [
       TruckSpec(Animal.chicken, 5),
       TruckSpec(Animal.duck, 3),
     ],
-    pens: [
-      [Animal.duck, Animal.chicken, Animal.duck],
-      [Animal.chicken, Animal.chicken, Animal.chicken],
-      [Animal.duck, Animal.chicken],
+    vehicles: [
+      _car(0, 0, 2, _R, Animal.chicken),
+      _truck(0, 3, 2, _D, Animal.horse, 4),
+      _truck(0, 5, 3, _D, Animal.cow, 6),
+      _car(2, 0, 2, _D, Animal.duck),
+      _car(2, 2, 2, _R, Animal.cow),
+      _car(3, 2, 2, _D, Animal.chicken),
+      _car(4, 4, 2, _R, Animal.horse),
+      _car(5, 0, 2, _R, Animal.duck),
+      _car(6, 3, 2, _R, Animal.chicken),
+    ],
+    queue: [
+      Animal.chicken, Animal.horse, Animal.duck, Animal.cow,
+      Animal.chicken, Animal.horse, Animal.duck, Animal.cow,
+      Animal.chicken, Animal.horse, Animal.duck, Animal.cow,
+      Animal.chicken, Animal.horse, Animal.duck, Animal.cow,
+      Animal.chicken, Animal.cow,
     ],
   ),
 
-  // LEVEL 4
   LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.cow, 6),
-      TruckSpec(Animal.pig, 3),
+    rows: 7, cols: 7, waitingSlots: 5,
+    initialBays: [
+      TruckSpec(Animal.cat, 5),
+      TruckSpec(Animal.dog, 4),
     ],
-    pens: [
-      [Animal.pig, Animal.cow, Animal.cow, Animal.pig],
-      [Animal.cow, Animal.cow, Animal.cow],
-      [Animal.pig, Animal.cow],
+    vehicles: [
+      _car(0, 0, 2, _R, Animal.cat),
+      _truck(0, 3, 2, _D, Animal.pig, 6),
+      _truck(2, 0, 2, _R, Animal.sheep, 3),
+      _car(2, 3, 2, _D, Animal.dog),
+      _car(4, 0, 2, _R, Animal.cat),
+      _car(4, 3, 2, _D, Animal.pig),
+      _car(5, 5, 2, _U, Animal.sheep),
+    ],
+    queue: [
+      Animal.cat, Animal.pig, Animal.dog, Animal.sheep,
+      Animal.cat, Animal.pig, Animal.dog, Animal.sheep,
+      Animal.cat, Animal.pig, Animal.dog, Animal.sheep,
+      Animal.cat, Animal.pig, Animal.dog, Animal.pig,
+      Animal.cat, Animal.pig,
     ],
   ),
 
-  // LEVEL 5
   LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.dog, 7),
-      TruckSpec(Animal.cat, 3),
-    ],
-    pens: [
-      [Animal.cat, Animal.dog, Animal.dog, Animal.cat],
-      [Animal.dog, Animal.dog, Animal.dog],
-      [Animal.cat, Animal.dog, Animal.dog],
-    ],
-  ),
-
-  // LEVEL 6
-  LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.horse, 3),
-      TruckSpec(Animal.sheep, 3),
-      TruckSpec(Animal.duck, 3),
-    ],
-    pens: [
-      [Animal.sheep, Animal.horse, Animal.duck],
-      [Animal.duck, Animal.horse, Animal.sheep],
-      [Animal.duck, Animal.sheep, Animal.horse],
-    ],
-  ),
-
-  // LEVEL 7
-  LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.pig, 4),
+    rows: 7, cols: 7, waitingSlots: 5,
+    initialBays: [
       TruckSpec(Animal.cow, 4),
+      TruckSpec(Animal.horse, 3),
+    ],
+    vehicles: [
+      _car(0, 0, 2, _R, Animal.cow),
+      _truck(0, 3, 2, _D, Animal.chicken, 5),
+      _truck(2, 0, 2, _R, Animal.duck, 3),
+      _car(2, 3, 2, _D, Animal.horse),
+      _car(4, 0, 2, _R, Animal.cow),
+      _car(4, 3, 2, _D, Animal.chicken),
+    ],
+    queue: [
+      Animal.cow, Animal.chicken, Animal.horse, Animal.duck,
+      Animal.cow, Animal.chicken, Animal.horse, Animal.duck,
+      Animal.cow, Animal.chicken, Animal.horse, Animal.duck,
+      Animal.cow, Animal.chicken, Animal.chicken,
+    ],
+  ),
+
+  LevelDef(
+    rows: 7, cols: 7, waitingSlots: 5,
+    initialBays: [
+      TruckSpec(Animal.pig, 5),
+      TruckSpec(Animal.sheep, 4),
+    ],
+    vehicles: [
+      _car(0, 0, 2, _R, Animal.pig),
+      _truck(0, 3, 2, _D, Animal.dog, 6),
+      _truck(2, 0, 2, _R, Animal.cat, 3),
+      _car(2, 3, 2, _D, Animal.sheep),
+      _car(4, 0, 2, _R, Animal.pig),
+      _car(4, 3, 2, _D, Animal.dog),
+      _car(5, 5, 2, _U, Animal.cat),
+    ],
+    queue: [
+      Animal.pig, Animal.dog, Animal.sheep, Animal.cat,
+      Animal.pig, Animal.dog, Animal.sheep, Animal.cat,
+      Animal.pig, Animal.dog, Animal.sheep, Animal.cat,
+      Animal.pig, Animal.dog, Animal.sheep, Animal.dog,
+      Animal.pig, Animal.dog,
+    ],
+  ),
+
+  LevelDef(
+    rows: 7, cols: 7, waitingSlots: 5,
+    initialBays: [
+      TruckSpec(Animal.duck, 4),
       TruckSpec(Animal.chicken, 4),
     ],
-    pens: [
-      [Animal.cow, Animal.pig, Animal.chicken, Animal.pig],
-      [Animal.chicken, Animal.pig, Animal.cow, Animal.cow],
-      [Animal.cow, Animal.chicken, Animal.chicken, Animal.pig],
+    vehicles: [
+      _car(0, 0, 2, _R, Animal.duck),
+      _truck(0, 3, 2, _D, Animal.cow, 7),
+      _truck(2, 0, 2, _R, Animal.horse, 3),
+      _car(2, 3, 2, _D, Animal.chicken),
+      _car(4, 0, 2, _R, Animal.duck),
+      _car(4, 3, 2, _D, Animal.cow),
+      _car(5, 5, 2, _U, Animal.horse),
     ],
-  ),
-
-  // LEVEL 8
-  LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.horse, 5),
-      TruckSpec(Animal.cat, 4),
-      TruckSpec(Animal.dog, 3),
-    ],
-    pens: [
-      [Animal.dog, Animal.horse, Animal.cat, Animal.horse, Animal.cat],
-      [Animal.cat, Animal.horse, Animal.dog, Animal.cat],
-      [Animal.horse, Animal.dog, Animal.horse],
-    ],
-  ),
-
-  // LEVEL 9
-  LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.duck, 6),
-      TruckSpec(Animal.sheep, 5),
-      TruckSpec(Animal.cow, 3),
-    ],
-    pens: [
-      [Animal.cow, Animal.duck, Animal.duck, Animal.sheep, Animal.cow],
-      [Animal.sheep, Animal.duck, Animal.duck, Animal.cow, Animal.sheep],
-      [Animal.sheep, Animal.duck, Animal.duck, Animal.sheep],
-    ],
-  ),
-
-  // LEVEL 10
-  LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.chicken, 7),
-      TruckSpec(Animal.horse, 4),
-      TruckSpec(Animal.pig, 3),
-    ],
-    pens: [
-      [Animal.pig, Animal.chicken, Animal.chicken, Animal.pig],
-      [Animal.horse, Animal.chicken, Animal.chicken, Animal.horse],
-      [Animal.chicken, Animal.chicken, Animal.chicken, Animal.horse],
-      [Animal.pig, Animal.horse],
-    ],
-  ),
-
-  // LEVEL 11
-  LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.cow, 3),
-      TruckSpec(Animal.dog, 4),
-      TruckSpec(Animal.cat, 5),
-      TruckSpec(Animal.duck, 6),
-    ],
-    pens: [
-      [Animal.cat, Animal.cow, Animal.cow, Animal.dog, Animal.duck],
-      [Animal.duck, Animal.dog, Animal.cat, Animal.dog],
-      [Animal.dog, Animal.cat, Animal.cow, Animal.duck, Animal.duck, Animal.cat],
-      [Animal.duck, Animal.cat, Animal.duck],
-    ],
-  ),
-
-  // LEVEL 12
-  LevelDef(
-    waitingSlots: 5,
-    trucks: [
-      TruckSpec(Animal.sheep, 3),
-      TruckSpec(Animal.pig, 4),
-      TruckSpec(Animal.horse, 5),
-      TruckSpec(Animal.chicken, 6),
-    ],
-    pens: [
-      [Animal.horse, Animal.sheep, Animal.pig, Animal.chicken, Animal.horse],
-      [Animal.chicken, Animal.sheep, Animal.pig, Animal.horse, Animal.chicken],
-      [Animal.pig, Animal.sheep, Animal.chicken, Animal.horse, Animal.chicken],
-      [Animal.chicken, Animal.horse, Animal.pig],
-    ],
-  ),
-
-  // LEVEL 13
-  LevelDef(
-    waitingSlots: 6,
-    trucks: [
-      TruckSpec(Animal.duck, 3),
-      TruckSpec(Animal.cat, 4),
-      TruckSpec(Animal.dog, 5),
-      TruckSpec(Animal.cow, 6),
-      TruckSpec(Animal.pig, 7),
-    ],
-    pens: [
-      [Animal.dog, Animal.duck, Animal.cow, Animal.pig, Animal.pig],
-      [Animal.cat, Animal.duck, Animal.dog, Animal.cow, Animal.pig],
-      [Animal.pig, Animal.cat, Animal.cow, Animal.cow, Animal.dog],
-      [Animal.cow, Animal.cat, Animal.pig, Animal.dog, Animal.pig],
-      [Animal.dog, Animal.duck, Animal.cat, Animal.cow, Animal.pig],
-    ],
-  ),
-
-  // LEVEL 14
-  LevelDef(
-    waitingSlots: 6,
-    trucks: [
-      TruckSpec(Animal.horse, 4),
-      TruckSpec(Animal.sheep, 5),
-      TruckSpec(Animal.chicken, 6),
-      TruckSpec(Animal.pig, 7),
-      TruckSpec(Animal.dog, 3),
-    ],
-    pens: [
-      [Animal.dog, Animal.horse, Animal.chicken, Animal.pig, Animal.sheep],
-      [Animal.sheep, Animal.horse, Animal.pig, Animal.chicken, Animal.chicken],
-      [Animal.chicken, Animal.horse, Animal.sheep, Animal.pig, Animal.dog],
-      [Animal.pig, Animal.horse, Animal.chicken, Animal.pig, Animal.sheep],
-      [Animal.sheep, Animal.dog, Animal.pig, Animal.pig, Animal.chicken],
-    ],
-  ),
-
-  // LEVEL 15
-  LevelDef(
-    waitingSlots: 6,
-    trucks: [
-      TruckSpec(Animal.duck, 3),
-      TruckSpec(Animal.cat, 4),
-      TruckSpec(Animal.dog, 5),
-      TruckSpec(Animal.cow, 6),
-      TruckSpec(Animal.pig, 7),
-      TruckSpec(Animal.horse, 5),
-    ],
-    pens: [
-      [Animal.horse, Animal.duck, Animal.cow, Animal.pig, Animal.cat, Animal.dog],
-      [Animal.dog, Animal.duck, Animal.cat, Animal.cow, Animal.pig, Animal.horse],
-      [Animal.pig, Animal.duck, Animal.dog, Animal.cow, Animal.horse, Animal.cat],
-      [Animal.cow, Animal.cat, Animal.pig, Animal.horse, Animal.dog, Animal.cow],
-      [Animal.dog, Animal.horse, Animal.pig, Animal.pig, Animal.pig, Animal.cow],
+    queue: [
+      Animal.duck, Animal.cow, Animal.chicken, Animal.horse,
+      Animal.duck, Animal.cow, Animal.chicken, Animal.horse,
+      Animal.duck, Animal.cow, Animal.chicken, Animal.horse,
+      Animal.duck, Animal.cow, Animal.chicken, Animal.cow,
+      Animal.cow, Animal.cow,
     ],
   ),
 ];
