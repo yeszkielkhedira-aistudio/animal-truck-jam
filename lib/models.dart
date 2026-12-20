@@ -17,29 +17,94 @@ enum Animal {
   final Color dark;
 }
 
+enum Direction {
+  up(0, -1),
+  down(0, 1),
+  left(-1, 0),
+  right(1, 0);
+
+  const Direction(this.dr, this.dc);
+  final int dr;
+  final int dc;
+}
+
 class TruckSpec {
   final Animal animal;
-  final int capacity; // 3 sampai 7 hewan
+  final int capacity; // 3 sampai 7
 
   const TruckSpec(this.animal, this.capacity);
 
   String get sizeLabel {
-    if (capacity <= 3) return 'Truk Mini';
-    if (capacity == 4) return 'Truk Sedang';
-    if (capacity == 5) return 'Truk Besar';
-    if (capacity == 6) return 'Truk Jumbo';
-    return 'Truk Trailer';
+    if (capacity <= 3) return 'Mini';
+    if (capacity == 4) return 'Sedang';
+    if (capacity == 5) return 'Besar';
+    if (capacity == 6) return 'Jumbo';
+    return 'Trailer';
   }
 }
 
+class GridVehicleDef {
+  final int row;
+  final int col;
+  final int length;
+  final Direction dir;
+  final Animal animal;
+  final bool isTruck;
+  final int capacity;
+
+  const GridVehicleDef({
+    required this.row,
+    required this.col,
+    required this.length,
+    required this.dir,
+    required this.animal,
+    this.isTruck = false,
+    this.capacity = 0,
+  });
+}
+
+class GridVehicle {
+  final int id;
+  final int row;
+  final int col;
+  final int length;
+  final Direction dir;
+  final Animal animal;
+  final bool isTruck;
+  final int capacity;
+  bool exited = false;
+
+  GridVehicle({
+    required this.id,
+    required this.row,
+    required this.col,
+    required this.length,
+    required this.dir,
+    required this.animal,
+    required this.isTruck,
+    required this.capacity,
+  });
+
+  List<int> get rows => List.generate(
+      length, (i) => dir == Direction.up || dir == Direction.down ? row + i : row);
+  List<int> get cols => List.generate(
+      length, (i) => dir == Direction.left || dir == Direction.right ? col + i : col);
+}
+
 class LevelDef {
-  final List<TruckSpec> trucks;
-  final List<List<Animal>> pens;
+  final int rows;
+  final int cols;
+  final List<TruckSpec> initialBays;
+  final List<GridVehicleDef> vehicles;
+  final List<Animal> queue;
   final int waitingSlots;
 
   const LevelDef({
-    required this.trucks,
-    required this.pens,
+    required this.rows,
+    required this.cols,
+    required this.initialBays,
+    required this.vehicles,
+    required this.queue,
     this.waitingSlots = 5,
   });
 }
